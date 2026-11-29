@@ -1,6 +1,6 @@
 # Gestion de Biblioteca
 
-Proyecto del primer parcial: paginas en HTML, CSS y Bootstrap conectadas entre si y preparadas para las operaciones CRUD. Por ahora los datos se guardan en arreglos de JavaScript (todavia no hay base de datos).
+ paginas en HTML, CSS y Bootstrap conectadas entre si y preparadas para las operaciones CRUD. Por ahora los datos se guardan en arreglos de JavaScript (todavia no hay base de datos).
 
 ## Estructura
 

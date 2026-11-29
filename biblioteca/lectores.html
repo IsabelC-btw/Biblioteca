@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lectores - Gestion de Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <img src="img/logo.svg" alt="Logo de la biblioteca">
+        <div class="datos-personales">
+            <h1>Gestion de Biblioteca</h1>
+
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catalogo de libros</a></li>
+            <li><a href="lectores.html" class="activo">Lectores</a></li>
+            <li><a href="prestamos.html">Prestamos y devoluciones</a></li>
+            <li><a href="reservas.html">Reservas y multas</a></li>
+            <li><a href="usuarios.html">Usuarios</a></li>
+            <li><a href="reportes.html">Reportes</a></li>
+            <li><a href="login.html">Cerrar sesion</a></li>
+        </ul>
+    </nav>
+
+    <div class="container bg-white p-4 rounded shadow mt-4">
+        <h2>Gestion de lectores</h2>
+
+        <ul class="nav nav-tabs nav-justified" id="misPestanas" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="registro-tab" data-bs-toggle="tab" data-bs-target="#registro"
+                    type="button" role="tab" aria-controls="registro" aria-selected="true">
+                    Registrar lector
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="lectores-tab" data-bs-toggle="tab" data-bs-target="#lectores" type="button"
+                    role="tab" aria-controls="lectores" aria-selected="false">
+                    Lectores registrados
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tipos-tab" data-bs-toggle="tab" data-bs-target="#tipos" type="button"
+                    role="tab" aria-controls="tipos" aria-selected="false">
+                    Tipos de lector
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-4" id="contenidoPestanas">
+
+            <!-- pestana registrar lector -->
+            <div class="tab-pane fade show active" id="registro" role="tabpanel" aria-labelledby="registro-tab"
+                tabindex="0">
+                <form id="formLector" novalidate>
+                    <p class="subtitulo">Datos personales</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="cedula" class="form-label">Cedula:</label>
+                            <input type="text" class="form-control" id="cedula" maxlength="10">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="nombres" class="form-label">Nombres:</label>
+                            <input type="text" class="form-control" id="nombres">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="apellidos" class="form-label">Apellidos:</label>
+                            <input type="text" class="form-control" id="apellidos">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="fechaNacimiento" class="form-label">Fecha de nacimiento:</label>
+                            <input type="date" class="form-control" id="fechaNacimiento">
+                        </div>
+                    </div>
+
+                    <p class="subtitulo">Contacto y direccion</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="correo" class="form-label">Correo electronico:</label>
+                            <input type="email" class="form-control" id="correo">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="telefono" class="form-label">Telefono:</label>
+                            <input type="tel" class="form-control" id="telefono" maxlength="10">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="ciudad" class="form-label">Ciudad:</label>
+                            <input type="text" class="form-control" id="ciudad">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="direccion" class="form-label">Direccion:</label>
+                            <input type="text" class="form-control" id="direccion">
+                        </div>
+                    </div>
+
+                    <p class="subtitulo">Datos del registro</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="tipoLector" class="form-label">Tipo de lector:</label>
+                            <select class="form-select" id="tipoLector"></select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="estadoLector" class="form-label">Estado:</label>
+                            <select class="form-select" id="estadoLector">
+                                <option value="Activo">Activo</option>
+                                <option value="Inactivo">Inactivo</option>
+                                <option value="Suspendido">Suspendido</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="btnGuardarLector">Guardar lector</button>
+                    <button type="button" class="btn btn-secondary d-none" id="btnCancelarLector"
+                        onclick="cancelarEdicionLector()">Cancelar</button>
+                    <div id="mensajeLector"></div>
+                </form>
+            </div>
+
+            <!-- pestana lectores registrados -->
+            <div class="tab-pane fade" id="lectores" role="tabpanel" aria-labelledby="lectores-tab" tabindex="0">
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-2">
+                        <input type="text" class="form-control" id="buscarLector"
+                            placeholder="Buscar por cedula, nombre o apellido" oninput="mostrarLectores()">
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <select class="form-select" id="filtroEstadoLector" onchange="mostrarLectores()">
+                            <option value="Todos">Todos los estados</option>
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                            <option value="Suspendido">Suspendido</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No.</th>
+                                <th>Cedula</th>
+                                <th>Nombre completo</th>
+                                <th>Correo</th>
+                                <th>Telefono</th>
+                                <th>Tipo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaLectores"></tbody>
+                    </table>
+                    <p id="sinLectores" class="text-center text-muted">No existen lectores registrados.</p>
+                </div>
+            </div>
+
+            <!-- pestana tipos de lector -->
+            <div class="tab-pane fade" id="tipos" role="tabpanel" aria-labelledby="tipos-tab" tabindex="0">
+                <p class="subtitulo">Registrar tipo de lector</p>
+                <form id="formTipo" novalidate>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="nombreTipo" class="form-label">Nombre del tipo:</label>
+                            <input type="text" class="form-control" id="nombreTipo">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="maxLibros" class="form-label">Max. de libros:</label>
+                            <input type="number" class="form-control" id="maxLibros" min="1">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="diasPrestamo" class="form-label">Dias de prestamo:</label>
+                            <input type="number" class="form-control" id="diasPrestamo" min="1">
+                        </div>
+                        <div class="col-md-2 mb-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Agregar</button>
+                        </div>
+                    </div>
+                    <div id="mensajeTipo"></div>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No.</th>
+                                <th>Tipo de lector</th>
+                                <th>Max. de libros</th>
+                                <th>Dias de prestamo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaTipos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- modal para ver todos los datos de un lector -->
+    <div class="modal fade" id="modalLector" tabindex="-1" aria-labelledby="modalLectorLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalLectorLabel">Datos del lector</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="detalleLector">
+                    <!-- aqui se ponen los datos con js -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pie">Gestion de Biblioteca - Isabel Carpio - 2026</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/lectores.js"></script>
+</body>
+
+</html>

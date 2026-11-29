@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Gestion de Biblioteca</title>
+    <!-- primero bootstrap y despues nuestro css para poder cambiar colores -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <img src="img/logo.svg" alt="Logo de la biblioteca">
+        <div class="datos-personales">
+            <h1>Gestion de Biblioteca</h1>
+        </div>
+    </header>
+
+    <!-- menu principal (es el mismo en todas las paginas) -->
+    <nav>
+        <ul>
+            <li><a href="index.html" class="activo">Inicio</a></li>
+            <li><a href="catalogo.html">Catalogo de libros</a></li>
+            <li><a href="lectores.html">Lectores</a></li>
+            <li><a href="prestamos.html">Prestamos y devoluciones</a></li>
+            <li><a href="reservas.html">Reservas y multas</a></li>
+            <li><a href="usuarios.html">Usuarios</a></li>
+            <li><a href="reportes.html">Reportes</a></li>
+            <li><a href="login.html">Cerrar sesion</a></li>
+        </ul>
+    </nav>
+
+    <div class="container bg-white p-4 rounded shadow mt-4">
+        <h2>Bienvenido al sistema</h2>
+
+        <p class="perfil">
+            El sistema de <strong>Gestion de Biblioteca</strong> permite llevar el control de los libros,
+            los lectores, los prestamos y devoluciones, las reservas y multas, y los usuarios que
+            trabajan en la biblioteca. Desde el menu de arriba o desde las opciones de abajo puedes
+            entrar a cada modulo para registrar, consultar, editar o eliminar la informacion.
+        </p>
+
+        <!-- tarjetas con los modulos -->
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 tarjeta-modulo">
+                    <div class="card-body">
+                        <h5 class="card-title">Catalogo de libros</h5>
+                        <p class="card-text">Registro de libros, autores, categorias, editoriales y ejemplares. Consulta
+                            de disponibilidad.</p>
+                        <a href="catalogo.html" class="btn btn-primary">Ingresar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 tarjeta-modulo">
+                    <div class="card-body">
+                        <h5 class="card-title">Gestion de lectores</h5>
+                        <p class="card-text">Registro y consulta de lectores, datos de contacto, direcciones, tipos de
+                            lector y estado.</p>
+                        <a href="lectores.html" class="btn btn-primary">Ingresar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 tarjeta-modulo">
+                    <div class="card-body">
+                        <h5 class="card-title">Prestamos y devoluciones</h5>
+                        <p class="card-text">Prestamo de ejemplares a lectores, devoluciones y consulta de prestamos
+                            vigentes o vencidos.</p>
+                        <a href="prestamos.html" class="btn btn-primary">Ingresar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 tarjeta-modulo">
+                    <div class="card-body">
+                        <h5 class="card-title">Reservas y multas</h5>
+                        <p class="card-text">Creacion y cancelacion de reservas, calculo de multas, pagos y saldos
+                            pendientes.</p>
+                        <a href="reservas.html" class="btn btn-primary">Ingresar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 tarjeta-modulo">
+                    <div class="card-body">
+                        <h5 class="card-title">Usuarios y seguridad</h5>
+                        <p class="card-text">Administracion de usuarios del sistema, roles y permisos de acceso.</p>
+                        <a href="usuarios.html" class="btn btn-primary">Ingresar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 tarjeta-modulo">
+                    <div class="card-body">
+                        <h5 class="card-title">Reportes</h5>
+                        <p class="card-text">Consulta de reportes: libros mas prestados, prestamos vencidos y multas
+                            pendientes.</p>
+                        <a href="reportes.html" class="btn btn-primary">Ingresar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pie">Gestion de Biblioteca - Isabel Carpio - 2026</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

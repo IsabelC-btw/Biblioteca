@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo de libros - Gestion de Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <img src="img/logo.svg" alt="Logo de la biblioteca">
+        <div class="datos-personales">
+            <h1>Gestion de Biblioteca</h1>
+
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html" class="activo">Catalogo de libros</a></li>
+            <li><a href="lectores.html">Lectores</a></li>
+            <li><a href="prestamos.html">Prestamos y devoluciones</a></li>
+            <li><a href="reservas.html">Reservas y multas</a></li>
+            <li><a href="usuarios.html">Usuarios</a></li>
+            <li><a href="reportes.html">Reportes</a></li>
+            <li><a href="login.html">Cerrar sesion</a></li>
+        </ul>
+    </nav>
+
+    <div class="container bg-white p-4 rounded shadow mt-4">
+        <h2>Catalogo de libros</h2>
+
+        <!-- pestanas del modulo -->
+        <ul class="nav nav-tabs nav-justified" id="misPestanas" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="registro-tab" data-bs-toggle="tab" data-bs-target="#registro"
+                    type="button" role="tab" aria-controls="registro" aria-selected="true">
+                    Registrar libro
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="libros-tab" data-bs-toggle="tab" data-bs-target="#libros" type="button"
+                    role="tab" aria-controls="libros" aria-selected="false">
+                    Libros registrados
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="autores-tab" data-bs-toggle="tab" data-bs-target="#autores" type="button"
+                    role="tab" aria-controls="autores" aria-selected="false">
+                    Autores
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="clasificacion-tab" data-bs-toggle="tab" data-bs-target="#clasificacion"
+                    type="button" role="tab" aria-controls="clasificacion" aria-selected="false">
+                    Categorias y editoriales
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="ejemplares-tab" data-bs-toggle="tab" data-bs-target="#ejemplares"
+                    type="button" role="tab" aria-controls="ejemplares" aria-selected="false">
+                    Ejemplares
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-4" id="contenidoPestanas">
+
+            <!-- pestana registrar libro -->
+            <div class="tab-pane fade show active" id="registro" role="tabpanel" aria-labelledby="registro-tab"
+                tabindex="0">
+                <form id="formLibro" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="isbn" class="form-label">ISBN:</label>
+                            <input type="text" class="form-control" id="isbn" placeholder="Ej: 978-9978-00-000-0">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="titulo" class="form-label">Titulo:</label>
+                            <input type="text" class="form-control" id="titulo">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="autor" class="form-label">Autor:</label>
+                            <select class="form-select" id="autor"></select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="categoria" class="form-label">Categoria:</label>
+                            <select class="form-select" id="categoria"></select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="editorial" class="form-label">Editorial:</label>
+                            <select class="form-select" id="editorial"></select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="anio" class="form-label">Anio de publicacion:</label>
+                            <input type="number" class="form-control" id="anio" min="1500" max="2026">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="btnGuardarLibro">Guardar libro</button>
+                    <button type="button" class="btn btn-secondary d-none" id="btnCancelarLibro"
+                        onclick="cancelarEdicionLibro()">Cancelar</button>
+                    <div id="mensajeLibro"></div>
+                </form>
+            </div>
+
+            <!-- pestana libros registrados -->
+            <div class="tab-pane fade" id="libros" role="tabpanel" aria-labelledby="libros-tab" tabindex="0">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" id="buscarLibro"
+                            placeholder="Buscar por titulo, autor o ISBN" oninput="mostrarLibros()">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No.</th>
+                                <th>ISBN</th>
+                                <th>Titulo</th>
+                                <th>Autor</th>
+                                <th>Categoria</th>
+                                <th>Editorial</th>
+                                <th>Anio</th>
+                                <th>Disponibilidad</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaLibros">
+                            <!-- aqui se cargan los libros -->
+                        </tbody>
+                    </table>
+                    <p id="sinLibros" class="text-center text-muted">No existen libros registrados.</p>
+                </div>
+            </div>
+
+            <!-- pestana autores -->
+            <div class="tab-pane fade" id="autores" role="tabpanel" aria-labelledby="autores-tab" tabindex="0">
+                <p class="subtitulo">Registrar autor</p>
+                <form id="formAutor" novalidate>
+                    <div class="row">
+                        <div class="col-md-5 mb-3">
+                            <label for="nombreAutor" class="form-label">Nombre del autor:</label>
+                            <input type="text" class="form-control" id="nombreAutor">
+                        </div>
+                        <div class="col-md-5 mb-3">
+                            <label for="nacionalidadAutor" class="form-label">Nacionalidad:</label>
+                            <input type="text" class="form-control" id="nacionalidadAutor">
+                        </div>
+                        <div class="col-md-2 mb-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Agregar</button>
+                        </div>
+                    </div>
+                    <div id="mensajeAutor"></div>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No.</th>
+                                <th>Nombre</th>
+                                <th>Nacionalidad</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaAutores"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- pestana categorias y editoriales (las juntamos porque son cortitas) -->
+            <div class="tab-pane fade" id="clasificacion" role="tabpanel" aria-labelledby="clasificacion-tab"
+                tabindex="0">
+                <div class="row">
+                    <!-- categorias -->
+                    <div class="col-md-6">
+                        <p class="subtitulo">Categorias</p>
+                        <form id="formCategoria" novalidate>
+                            <div class="mb-3">
+                                <label for="nombreCategoria" class="form-label">Nombre de la categoria:</label>
+                                <input type="text" class="form-control" id="nombreCategoria">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Agregar categoria</button>
+                            <div id="mensajeCategoria"></div>
+                        </form>
+
+                        <table class="table table-bordered table-hover align-middle mt-3">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Categoria</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaCategorias"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- editoriales -->
+                    <div class="col-md-6">
+                        <p class="subtitulo">Editoriales</p>
+                        <form id="formEditorial" novalidate>
+                            <div class="mb-3">
+                                <label for="nombreEditorial" class="form-label">Nombre de la editorial:</label>
+                                <input type="text" class="form-control" id="nombreEditorial">
+                            </div>
+                            <div class="mb-3">
+                                <label for="paisEditorial" class="form-label">Pais:</label>
+                                <input type="text" class="form-control" id="paisEditorial">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Agregar editorial</button>
+                            <div id="mensajeEditorial"></div>
+                        </form>
+
+                        <table class="table table-bordered table-hover align-middle mt-3">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Editorial</th>
+                                    <th>Pais</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaEditoriales"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- pestana ejemplares y disponibilidad -->
+            <div class="tab-pane fade" id="ejemplares" role="tabpanel" aria-labelledby="ejemplares-tab" tabindex="0">
+                <p class="subtitulo">Registrar ejemplar</p>
+                <form id="formEjemplar" novalidate>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="codigoEjemplar" class="form-label">Codigo:</label>
+                            <input type="text" class="form-control" id="codigoEjemplar" placeholder="Ej: EJ-010">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="libroEjemplar" class="form-label">Libro:</label>
+                            <select class="form-select" id="libroEjemplar"></select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="ubicacionEjemplar" class="form-label">Ubicacion:</label>
+                            <input type="text" class="form-control" id="ubicacionEjemplar" placeholder="Ej: Estante A1">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="estadoEjemplar" class="form-label">Estado:</label>
+                            <select class="form-select" id="estadoEjemplar">
+                                <option value="Disponible">Disponible</option>
+                                <option value="Prestado">Prestado</option>
+                                <option value="Reservado">Reservado</option>
+                                <option value="En reparacion">En reparacion</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btnGuardarEjemplar">Guardar ejemplar</button>
+                    <button type="button" class="btn btn-secondary d-none" id="btnCancelarEjemplar"
+                        onclick="cancelarEdicionEjemplar()">Cancelar</button>
+                    <div id="mensajeEjemplar"></div>
+                </form>
+
+                <hr>
+
+                <!-- consulta de disponibilidad -->
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label for="filtroEstado" class="form-label">Consultar por estado:</label>
+                        <select class="form-select" id="filtroEstado" onchange="mostrarEjemplares()">
+                            <option value="Todos">Todos</option>
+                            <option value="Disponible">Disponible</option>
+                            <option value="Prestado">Prestado</option>
+                            <option value="Reservado">Reservado</option>
+                            <option value="En reparacion">En reparacion</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No.</th>
+                                <th>Codigo</th>
+                                <th>Libro</th>
+                                <th>Ubicacion</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaEjemplares"></tbody>
+                    </table>
+                    <p id="sinEjemplares" class="text-center text-muted">No existen ejemplares con ese estado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pie">Gestion de Biblioteca - Isabel Carpio - 2026</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/catalogo.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas y multas - Gestion de Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <img src="img/logo.svg" alt="Logo de la biblioteca">
+        <div class="datos-personales">
+            <h1>Gestion de Biblioteca</h1>
+
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catalogo de libros</a></li>
+            <li><a href="lectores.html">Lectores</a></li>
+            <li><a href="prestamos.html">Prestamos y devoluciones</a></li>
+            <li><a href="reservas.html" class="activo">Reservas y multas</a></li>
+            <li><a href="usuarios.html">Usuarios</a></li>
+            <li><a href="reportes.html">Reportes</a></li>
+            <li><a href="login.html">Cerrar sesion</a></li>
+        </ul>
+    </nav>
+
+    <div class="container bg-white p-4 rounded shadow mt-4">
+        <h2>Reservas y multas</h2>
+
+        <ul class="nav nav-tabs nav-justified" id="misPestanas" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="reserva-tab" data-bs-toggle="tab" data-bs-target="#reserva"
+                    type="button" role="tab" aria-controls="reserva" aria-selected="true">
+                    Nueva reserva
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="reservas-tab" data-bs-toggle="tab" data-bs-target="#reservas" type="button"
+                    role="tab" aria-controls="reservas" aria-selected="false">
+                    Reservas
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="multas-tab" data-bs-toggle="tab" data-bs-target="#multas" type="button"
+                    role="tab" aria-controls="multas" aria-selected="false">
+                    Multas
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pagos-tab" data-bs-toggle="tab" data-bs-target="#pagos" type="button"
+                    role="tab" aria-controls="pagos" aria-selected="false">
+                    Pagos
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-4" id="contenidoPestanas">
+
+            <!-- pestana nueva reserva -->
+            <div class="tab-pane fade show active" id="reserva" role="tabpanel" aria-labelledby="reserva-tab"
+                tabindex="0">
+                <form id="formReserva" novalidate>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="lectorReserva" class="form-label">Lector:</label>
+                            <select class="form-select" id="lectorReserva"></select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="libroReserva" class="form-label">Libro:</label>
+                            <select class="form-select" id="libroReserva"></select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="fechaReserva" class="form-label">Fecha de reserva:</label>
+                            <input type="date" class="form-control" id="fechaReserva">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Crear reserva</button>
+                    <div id="mensajeReserva"></div>
+                </form>
+            </div>
+
+            <!-- pestana lista de reservas -->
+            <div class="tab-pane fade" id="reservas" role="tabpanel" aria-labelledby="reservas-tab" tabindex="0">
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label for="filtroReserva" class="form-label">Consultar por estado:</label>
+                        <select class="form-select" id="filtroReserva" onchange="mostrarReservas()">
+                            <option value="Todos">Todos</option>
+                            <option value="Activa">Activa</option>
+                            <option value="Atendida">Atendida</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No.</th>
+                                <th>Lector</th>
+                                <th>Libro</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaReservas"></tbody>
+                    </table>
+                    <p id="sinReservas" class="text-center text-muted">No existen reservas con ese estado.</p>
+                </div>
+            </div>
+
+            <!-- pestana multas -->
+            <div class="tab-pane fade" id="multas" role="tabpanel" aria-labelledby="multas-tab" tabindex="0">
+                <p class="subtitulo">Registrar multa</p>
+                <form id="formMulta" novalidate>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="lectorMulta" class="form-label">Lector:</label>
+                            <select class="form-select" id="lectorMulta"></select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="motivoMulta" class="form-label">Motivo:</label>
+                            <select class="form-select" id="motivoMulta">
+                                <option value="Retraso en devolucion">Retraso en devolucion</option>
+                                <option value="Libro en mal estado">Libro en mal estado</option>
+                                <option value="Perdida de libro">Perdida de libro</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="diasAtraso" class="form-label">Dias de atraso:</label>
+                            <input type="number" class="form-control" id="diasAtraso" min="0" value="0"
+                                oninput="calcularMulta()">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="valorDia" class="form-label">Valor por dia ($):</label>
+                            <input type="number" class="form-control" id="valorDia" min="0" step="0.01" value="0.50"
+                                oninput="calcularMulta()">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="valorAdicional" class="form-label">Valor adicional por danos ($):</label>
+                            <input type="number" class="form-control" id="valorAdicional" min="0" step="0.01" value="0"
+                                oninput="calcularMulta()">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="totalMulta" class="form-label">Total de la multa ($):</label>
+                            <input type="text" class="form-control" id="totalMulta" value="0.00" readonly>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Registrar multa</button>
+                    <div id="mensajeMulta"></div>
+                </form>
+
+                <hr>
+
+                <p class="subtitulo">Multas registradas</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No.</th>
+                                <th>Lector</th>
+                                <th>Motivo</th>
+                                <th>Dias</th>
+                                <th>Total</th>
+                                <th>Pagado</th>
+                                <th>Saldo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaMultas"></tbody>
+                    </table>
+                    <p id="sinMultas" class="text-center text-muted">No existen multas registradas.</p>
+                </div>
+                <p class="text-end"><strong>Saldo pendiente total: $<span id="saldoPendiente">0.00</span></strong></p>
+            </div>
+
+            <!-- pestana pagos -->
+            <div class="tab-pane fade" id="pagos" role="tabpanel" aria-labelledby="pagos-tab" tabindex="0">
+                <p class="subtitulo">Registrar pago</p>
+                <form id="formPago" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="multaPago" class="form-label">Multa pendiente:</label>
+                            <select class="form-select" id="multaPago"></select>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label for="montoPago" class="form-label">Monto ($):</label>
+                            <input type="number" class="form-control" id="montoPago" min="0" step="0.01">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label for="fechaPago" class="form-label">Fecha:</label>
+                            <input type="date" class="form-control" id="fechaPago">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label for="formaPago" class="form-label">Forma de pago:</label>
+                            <select class="form-select" id="formaPago">
+                                <option value="Efectivo">Efectivo</option>
+                                <option value="Transferencia">Transferencia</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Registrar pago</button>
+                    <div id="mensajePago"></div>
+                </form>
+
+                <hr>
+
+                <p class="subtitulo">Historial de pagos</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No.</th>
+                                <th>Multa No.</th>
+                                <th>Lector</th>
+                                <th>Fecha</th>
+                                <th>Forma de pago</th>
+                                <th>Monto</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaPagos"></tbody>
+                    </table>
+                    <p id="sinPagos" class="text-center text-muted">No existen pagos registrados.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pie">Gestion de Biblioteca - Isabel Carpio - 2026</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/reservas.js"></script>
+</body>
+
+</html>

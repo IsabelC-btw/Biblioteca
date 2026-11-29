@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios - Gestion de Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <img src="img/logo.svg" alt="Logo de la biblioteca">
+        <div class="datos-personales">
+            <h1>Gestion de Biblioteca</h1>
+
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catalogo de libros</a></li>
+            <li><a href="lectores.html">Lectores</a></li>
+            <li><a href="prestamos.html">Prestamos y devoluciones</a></li>
+            <li><a href="reservas.html">Reservas y multas</a></li>
+            <li><a href="usuarios.html" class="activo">Usuarios</a></li>
+            <li><a href="reportes.html">Reportes</a></li>
+            <li><a href="login.html">Cerrar sesion</a></li>
+        </ul>
+    </nav>
+
+    <div class="container bg-white p-4 rounded shadow mt-4">
+        <h2>Usuarios y seguridad</h2>
+
+        <ul class="nav nav-tabs nav-justified" id="misPestanas" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="registro-tab" data-bs-toggle="tab" data-bs-target="#registro"
+                    type="button" role="tab" aria-controls="registro" aria-selected="true">
+                    Registrar usuario
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="usuarios-tab" data-bs-toggle="tab" data-bs-target="#usuarios" type="button"
+                    role="tab" aria-controls="usuarios" aria-selected="false">
+                    Usuarios registrados
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="roles-tab" data-bs-toggle="tab" data-bs-target="#roles" type="button"
+                    role="tab" aria-controls="roles" aria-selected="false">
+                    Roles y permisos
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-4" id="contenidoPestanas">
+
+            <!-- pestana registrar usuario (parecido al registro de clase) -->
+            <div class="tab-pane fade show active" id="registro" role="tabpanel" aria-labelledby="registro-tab"
+                tabindex="0">
+                <form id="formUsuario" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="nombreUsuario" class="form-label">Nombre completo:</label>
+                            <input type="text" class="form-control" id="nombreUsuario">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="usuario" class="form-label">Usuario:</label>
+                            <input type="text" class="form-control" id="usuario">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="correoUsuario" class="form-label">Correo electronico:</label>
+                            <input type="email" class="form-control" id="correoUsuario">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="rolUsuario" class="form-label">Rol:</label>
+                            <select class="form-select" id="rolUsuario">
+                                <option value="">Seleccione un rol</option>
+                                <option value="Administrador">Administrador</option>
+                                <option value="Bibliotecario">Bibliotecario</option>
+                                <option value="Asistente">Asistente</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="estadoUsuario" class="form-label">Estado:</label>
+                            <select class="form-select" id="estadoUsuario">
+                                <option value="Activo">Activo</option>
+                                <option value="Inactivo">Inactivo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="contrasena" class="form-label">Contrasena:</label>
+                            <input type="password" class="form-control" id="contrasena">
+                            <div class="form-text">Minimo 6 caracteres.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="confirmarContrasena" class="form-label">Confirmar contrasena:</label>
+                            <input type="password" class="form-control" id="confirmarContrasena">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="btnGuardarUsuario">Registrar usuario</button>
+                    <button type="button" class="btn btn-secondary d-none" id="btnCancelarUsuario"
+                        onclick="cancelarEdicionUsuario()">Cancelar</button>
+                    <div id="mensajeUsuario"></div>
+                </form>
+            </div>
+
+            <!-- pestana usuarios registrados -->
+            <div class="tab-pane fade" id="usuarios" role="tabpanel" aria-labelledby="usuarios-tab" tabindex="0">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" id="buscarUsuario"
+                            placeholder="Buscar por nombre, usuario o rol" oninput="mostrarUsuarios()">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No.</th>
+                                <th>Nombre</th>
+                                <th>Usuario</th>
+                                <th>Correo</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaUsuarios"></tbody>
+                    </table>
+                    <p id="sinUsuarios" class="text-center text-muted">No existen usuarios registrados.</p>
+                </div>
+            </div>
+
+            <!-- pestana roles y permisos -->
+            <div class="tab-pane fade" id="roles" role="tabpanel" aria-labelledby="roles-tab" tabindex="0">
+                <p class="subtitulo">Roles del sistema</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Rol</th>
+                                <th>Descripcion</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Administrador</td>
+                                <td>Tiene acceso a todo el sistema y administra los usuarios.</td>
+                            </tr>
+                            <tr>
+                                <td>Bibliotecario</td>
+                                <td>Maneja el catalogo, los lectores, prestamos, reservas y multas.</td>
+                            </tr>
+                            <tr>
+                                <td>Asistente</td>
+                                <td>Solo registra prestamos, devoluciones y reservas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="subtitulo">Permisos por modulo</p>
+                <!-- por ahora los permisos son solo visuales, despues se guardan en la bd -->
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle text-center">
+                        <thead class="table-primary">
+                            <tr>
+                                <th class="text-start">Modulo</th>
+                                <th>Administrador</th>
+                                <th>Bibliotecario</th>
+                                <th>Asistente</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-start">Catalogo de libros</td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Lectores</td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Prestamos y devoluciones</td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Reservas y multas</td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Usuarios</td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox"></td>
+                                <td><input class="form-check-input" type="checkbox"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Reportes</td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox" checked></td>
+                                <td><input class="form-check-input" type="checkbox"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="guardarPermisos()">Guardar permisos</button>
+                <div id="mensajePermisos"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pie">Gestion de Biblioteca - Isabel Carpio - 2026</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/usuarios.js"></script>
+</body>
+
+</html>
